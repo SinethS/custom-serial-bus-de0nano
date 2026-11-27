@@ -1,0 +1,158 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2020  Intel Corporation. All rights reserved.
+# Your use of Intel Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Intel Program License 
+# Subscription Agreement, the Intel Quartus Prime License Agreement,
+# the Intel FPGA IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Intel and sold by Intel or its authorized distributors.  Please
+# refer to the applicable agreement for further details, at
+# https://fpgasoftware.intel.com/eula.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+# Date created = 09:49:04  September 09, 2026
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		SerialBusC_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus Prime software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name TOP_LEVEL_ENTITY top_system
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 20.1.1
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "09:49:04  SEPTEMBER 09, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION "20.1.1 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name NOMINAL_CORE_SUPPLY_VOLTAGE 1.2V
+set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim-Altera (Verilog)"
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_timing
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
+
+# =========================================================================
+# Device Settings
+# =========================================================================
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C6
+
+# =========================================================================
+# Clock & Reset (Shared by Both Setups)
+# =========================================================================
+set_location_assignment PIN_R8 -to clk
+
+set_location_assignment PIN_J15 -to rst
+set_location_assignment PIN_E1 -to key1
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to key1
+# =========================================================================
+# DIP Switches SW[3:0] (Shared by Both Setups)
+# =========================================================================
+set_location_assignment PIN_M1 -to m0_pkt_sel_i[0]
+set_location_assignment PIN_T8 -to m0_pkt_sel_i[1]
+set_location_assignment PIN_B9 -to m0_pkt_sel_i[2]
+set_location_assignment PIN_M15 -to m0_pkt_sel_i[3]
+
+# =========================================================================
+# All 8 Green LEDs LED[7:0]
+# - Single-Bus top_system uses LED[3:0] (LED[7:4] safely ignored)
+# - Dual-Bus serial_2bus_top uses all LED[7:0]
+# =========================================================================
+set_location_assignment PIN_A15 -to led_o[0]
+set_location_assignment PIN_A13 -to led_o[1]
+set_location_assignment PIN_B13 -to led_o[2]
+set_location_assignment PIN_A11 -to led_o[3]
+set_location_assignment PIN_D1 -to led_o[4]
+set_location_assignment PIN_F3 -to led_o[5]
+set_location_assignment PIN_B1 -to led_o[6]
+set_location_assignment PIN_L3 -to led_o[7]
+
+# =========================================================================
+# 1. Single-Bus UART Ports (For top_system.v / Connecting to other team)
+# Header JP1 (GPIO-0): Pins 2, 4, 6, 8
+# =========================================================================
+set_location_assignment PIN_D3 -to mc_uart_tx_o
+set_location_assignment PIN_C3 -to mc_uart_rx_i
+set_location_assignment PIN_A2 -to sc_uart_tx_o
+set_location_assignment PIN_A3 -to sc_uart_rx_i
+
+# =========================================================================
+# 2. Dual-Bus UART Ports (For serial_2bus_top.v / Same-board loopback)
+# Bus 0 on Header JP1 (GPIO-0): Pins 2, 4, 6, 8
+# =========================================================================
+set_location_assignment PIN_D3 -to bus0_mc_uart_tx_o
+set_location_assignment PIN_C3 -to bus0_mc_uart_rx_i
+set_location_assignment PIN_A2 -to bus0_sc_uart_tx_o
+set_location_assignment PIN_A3 -to bus0_sc_uart_rx_i
+
+# Bus 1 on Header JP2 (GPIO-1): Pins 2, 4, 6, 8
+set_location_assignment PIN_F13 -to bus1_mc_uart_tx_o
+set_location_assignment PIN_T15 -to bus1_mc_uart_rx_i
+set_location_assignment PIN_T14 -to bus1_sc_uart_tx_o
+set_location_assignment PIN_R13 -to bus1_sc_uart_rx_i
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rst
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to m0_pkt_sel_i[*]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led_o[*]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to mc_uart_tx_o
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to mc_uart_rx_i
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sc_uart_tx_o
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sc_uart_rx_i
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bus0_mc_uart_tx_o
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bus0_mc_uart_rx_i
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bus0_sc_uart_tx_o
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bus0_sc_uart_rx_i
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bus1_mc_uart_tx_o
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bus1_mc_uart_rx_i
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bus1_sc_uart_tx_o
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bus1_sc_uart_rx_i
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name SDC_FILE SerialBusC.out.sdc
+set_global_assignment -name VERILOG_FILE top_2bus_system.v
+set_global_assignment -name VERILOG_FILE split_slave.v
+set_global_assignment -name VERILOG_FILE uart_frame_tx.v
+set_global_assignment -name VERILOG_FILE uart_frame_rx.v
+set_global_assignment -name VERILOG_FILE uart_bridge_slave.v
+set_global_assignment -name VERILOG_FILE uart_bridge_master.v
+set_global_assignment -name VERILOG_FILE top_system.v
+set_global_assignment -name VERILOG_FILE serial_bus_interconnect.v
+set_global_assignment -name VERILOG_FILE Serializer.v
+set_global_assignment -name VERILOG_FILE priority_arbiter.v
+set_global_assignment -name VERILOG_FILE masterv2.v
+set_global_assignment -name VERILOG_FILE led_display.v
+set_global_assignment -name VERILOG_FILE deserializer.v
+set_global_assignment -name VERILOG_FILE bus_slave_mux.v
+set_global_assignment -name VERILOG_FILE bus_master_mux.v
+set_global_assignment -name VERILOG_FILE bus_master.v
+set_global_assignment -name VERILOG_FILE basic_slave.v
+set_global_assignment -name VERILOG_FILE addr_serializer.v
+set_global_assignment -name VERILOG_FILE addr_redirect.v
+set_global_assignment -name VERILOG_FILE addr_data_deserializer.v
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

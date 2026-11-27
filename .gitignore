@@ -1,0 +1,25 @@
+# Quartus compilation databases and build artifacts
+db/
+incremental_db/
+output_files/
+simulation/
+
+# Quartus workspace & backup files
+*.bak
+*.orig
+*.qws
+*.rpt
+*.chg
+*.htm
+*.eqn
+*.pin
+*.sof
+*.pof
+*.done
+*.smsg
+*.summary
+*.jdi
+
+# OS generated files
+Thumbs.db
+.DS_Store
