@@ -114,10 +114,3 @@ When running the single-board dual-bus loopback test (`top_2bus_system.v`), conn
    - Open **Programmer**, detect device (`EP4CE22F17`), load `output_files/SerialBusC.sof`, and click **Start**.
 
 ---
-
-## 👥 Authors
-Department of Electronic and Telecommunication Engineering  
-University of Moratuwa, Sri Lanka
-```
-
-
